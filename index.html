@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-top: #fff7f9;
+      --bg-mid: #fdeef2;
+      --bg-bottom: #f6ecff;
+      --card: rgba(255, 255, 255, 0.84);
+      --card-solid: #ffffff;
+      --ink: #38242c;
+      --muted: #7a5b67;
+      --rose: #e65c8a;
+      --rose-deep: #c93b6b;
+      --peach: #ffbe9e;
+      --lavender: #cdb7ff;
+      --border: rgba(230, 92, 138, 0.16);
+      --shadow: 0 18px 45px rgba(176, 86, 118, 0.12);
+      --shadow-soft: 0 10px 28px rgba(176, 86, 118, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: linear-gradient(165deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+    }
+
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(230, 92, 138, 0.22);
+      animation: floatUp linear infinite;
+      user-select: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) translateX(0) rotate(0deg) scale(0.85);
+        opacity: 0;
+      }
+      12% {
+        opacity: 0.75;
+      }
+      50% {
+        transform: translateY(-52vh) translateX(18px) rotate(12deg) scale(1);
+      }
+      88% {
+        opacity: 0.55;
+      }
+      100% {
+        transform: translateY(-108vh) translateX(-16px) rotate(-12deg) scale(1.08);
+        opacity: 0;
+      }
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: -14px;
+      width: 10px;
+      height: 14px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 999;
+      animation: confettiFall var(--dur, 2.2s) cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
+    }
+
+    @keyframes confettiFall {
+      0% {
+        transform: translate3d(0, 0, 0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate3d(var(--drift, 0px), 102vh, 0) rotate(var(--spin, 540deg));
+        opacity: 0;
+      }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 28px 20px 84px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+
+    .brand-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.78);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--rose-deep);
+      backdrop-filter: blur(10px);
+    }
+
+    .admin-badge {
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .admin-badge.active {
+      display: inline-flex;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 10px 18px;
+      transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--rose), #f27aa3);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(230, 92, 138, 0.28);
+    }
+
+    .btn-soft {
+      background: rgba(255, 255, 255, 0.88);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, #9d7bff, #d48cff);
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(157, 123, 255, 0.25);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 28px 18px 20px;
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(255, 190, 158, 0.28);
+      color: var(--rose-deep);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2.6rem, 6.2vw, 4.4rem);
+      font-weight: 700;
+      line-height: 1.08;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      color: var(--rose);
+      font-style: italic;
+    }
+
+    .hero p {
+      max-width: 620px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.04rem;
+    }
+
+    .timer-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 26px 22px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      max-width: 780px;
+      margin: 0 auto 56px;
+    }
+
+    .timer-label {
+      text-align: center;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    .time-box {
+      background: linear-gradient(180deg, #ffffff 0%, #fff4f7 100%);
+      border: 1px solid rgba(230, 92, 138, 0.14);
+      border-radius: 20px;
+      padding: 18px 10px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .time-num {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 700;
+      color: var(--rose-deep);
+      line-height: 1.05;
+    }
+
+    .time-unit {
+      margin-top: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    section {
+      margin-bottom: 64px;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .section-head h2 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.98rem;
+      margin-top: 4px;
+    }
+
+    .reason-card {
+      max-width: 720px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+
+    .heart-trigger {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      border: none;
+      background: linear-gradient(135deg, #ff79a5, var(--rose));
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+      box-shadow: 0 14px 28px rgba(230, 92, 138, 0.32);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      margin-bottom: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .heart-trigger:hover {
+      transform: scale(1.08);
+    }
+
+    .heart-trigger:active {
+      transform: scale(0.94);
+    }
+
+    .reason-quote {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+      font-style: italic;
+      font-weight: 600;
+      color: var(--ink);
+      min-height: 74px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      transition: opacity 0.22s ease;
+    }
+
+    .reason-hint {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .polaroid {
+      background: #ffffff;
+      padding: 14px 14px 22px;
+      border-radius: 18px;
+      box-shadow: 0 14px 32px rgba(74, 34, 49, 0.1);
+      border: 1px solid rgba(230, 92, 138, 0.12);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .polaroid:nth-child(odd) {
+      transform: rotate(-1.2deg);
+    }
+
+    .polaroid:nth-child(even) {
+      transform: rotate(1.2deg);
+    }
+
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-6px);
+      box-shadow: 0 22px 40px rgba(74, 34, 49, 0.15);
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 4 / 4.3;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #ffe6ee, #f2e8ff);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      cursor: pointer;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .photo-placeholder-icon {
+      font-size: 2rem;
+      margin-bottom: 6px;
+    }
+
+    .photo-placeholder-text {
+      font-size: 0.86rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .polaroid-caption {
+      font-family: "Caveat", cursive;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-align: center;
+      margin-top: 14px;
+      line-height: 1.25;
+    }
+
+    .coupons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .coupon {
+      background: var(--card);
+      border: 2px dashed rgba(230, 92, 138, 0.35);
+      border-radius: 22px;
+      padding: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, opacity 0.25s ease;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .coupon:hover {
+      transform: translateY(-3px);
+      background: rgba(255, 255, 255, 0.96);
+    }
+
+    .coupon.redeemed {
+      opacity: 0.65;
+      background: rgba(246, 236, 255, 0.85);
+      border-style: solid;
+    }
+
+    .coupon-title {
+      font-weight: 700;
+      font-size: 1.04rem;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .coupon-desc {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .coupon-tag {
+      flex-shrink: 0;
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      background: rgba(230, 92, 138, 0.12);
+      color: var(--rose-deep);
+    }
+
+    .coupon.redeemed .coupon-tag {
+      background: rgba(94, 184, 138, 0.18);
+      color: #267852;
+    }
+
+    .envelope-stage {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .envelope-wrap {
+      position: relative;
+      max-width: 440px;
+      margin: 0 auto 24px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .envelope-box {
+      position: relative;
+      height: 250px;
+      background: linear-gradient(160deg, #ffd6e3, #ffc2d6);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid rgba(201, 59, 107, 0.2);
+      transition: transform 0.25s ease;
+    }
+
+    .envelope-wrap:hover .envelope-box {
+      transform: translateY(-4px);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 135px;
+      background: linear-gradient(180deg, #ff9ebb, #f4779f);
+      clip-path: polygon(0 0, 50% 100%, 100% 0);
+      transform-origin: top center;
+      transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2;
+    }
+
+    .envelope-wrap.open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 0;
+    }
+
+    .wax-seal {
+      position: absolute;
+      top: 96px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #e44b5a, #9e1b2b);
+      color: #ffe8ed;
+      font-size: 1.55rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 18px rgba(126, 17, 30, 0.35);
+      z-index: 3;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .envelope-wrap.open .wax-seal {
+      opacity: 0;
+      transform: translateX(-50%) scale(0.5);
+      pointer-events: none;
+    }
+
+    .envelope-prompt {
+      position: absolute;
+      bottom: 24px;
+      left: 0;
+      right: 0;
+      font-weight: 600;
+      color: #7c2845;
+      font-size: 0.96rem;
+      z-index: 1;
+    }
+
+    .letter-paper {
+      display: none;
+      background: #fffdfd;
+      border: 1px solid rgba(230, 92, 138, 0.18);
+      border-radius: 26px;
+      padding: 36px 32px;
+      text-align: left;
+      box-shadow: var(--shadow);
+      animation: letterReveal 0.5s ease;
+    }
+
+    .letter-paper.open {
+      display: block;
+    }
+
+    @keyframes letterReveal {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .letter-body {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.42rem;
+      line-height: 1.65;
+      color: var(--ink);
+      white-space: pre-line;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 24px;
+    }
+
+    .secret-heart-btn {
+      background: none;
+      border: none;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      padding: 0 3px;
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(44, 20, 30, 0.36);
+      backdrop-filter: blur(4px);
+      display: none;
+      justify-content: flex-end;
+      z-index: 1000;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer {
+      width: min(460px, 100vw);
+      height: 100%;
+      background: #fff9fb;
+      padding: 26px 22px 40px;
+      overflow-y: auto;
+      box-shadow: -12px 0 40px rgba(44, 20, 30, 0.16);
+    }
+
+    .drawer-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-head h3 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 1.8rem;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.94rem;
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid rgba(230, 92, 138, 0.25);
+      border-radius: 14px;
+      padding: 10px 13px;
+    }
+
+    .field textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .drawer-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #38242c;
+      color: #fff;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 2000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 780px) {
+      .polaroid-grid {
+        grid-template-columns: 1fr;
+        max-width: 380px;
+        margin: 0 auto;
+      }
+      .coupons-grid {
+        grid-template-columns: 1fr;
+      }
+      .timer-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="floating-hearts" id="floatingHearts"></div>
+
+  <div class="container">
+    <header class="topbar">
+      <div class="brand-pill">
+        <span>Made with love</span>
+        <span>•</span>
+        <span id="topNames">You &amp; Me</span>
+      </div>
+
+      <div class="admin-badge" id="adminControls">
+        <button class="btn btn-primary" id="openCustomizeBtn" type="button">Customize</button>
+        <button class="btn btn-accent" id="copyHtmlBtn" type="button">Copy Updated HTML</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-eyebrow">A Little Corner Just For You</div>
+      <h1 id="heroTitle">Every Moment With You <span>Feels Like Magic</span></h1>
+      <p id="heroSubtitle">A soft, sweet space to keep our favorite memories, little love notes, and promises close to heart.</p>
+    </section>
+
+    <section class="timer-card">
+      <div class="timer-label" id="timerLabel">Time We Have Been Together</div>
+      <div class="timer-grid">
+        <div class="time-box">
+          <div class="time-num" id="days">0</div>
+          <div class="time-unit">Days</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="hours">00</div>
+          <div class="time-unit">Hours</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="minutes">00</div>
+          <div class="time-unit">Minutes</div>
+        </div>
+        <div class="time-box">
+          <div class="time-num" id="seconds">00</div>
+          <div class="time-unit">Seconds</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Why I Love You</h2>
+        <p>Tap the heart whenever you need a reminder of how special you are.</p>
+      </div>
+      <div class="reason-card">
+        <button class="heart-trigger" id="heartBtn" type="button" aria-label="Show another reason">♥</button>
+        <div class="reason-quote" id="reasonQuote">The way your eyes light up when you laugh.</div>
+        <div class="reason-hint">Click the heart for another reason</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Our Polaroid Memories</h2>
+        <p>Little snapshots of our favorite days together.</p>
+      </div>
+      <div class="polaroid-grid" id="polaroidGrid"></div>
+      <input type="file" id="photoFileInput" accept="image/*" hidden />
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Love Coupons For You</h2>
+        <p>Tap a coupon to redeem it and celebrate with confetti.</p>
+      </div>
+      <div class="coupons-grid" id="couponsGrid"></div>
+    </section>
+
+    <section class="envelope-stage">
+      <div class="section-head">
+        <h2>A Letter For You</h2>
+        <p>Break the wax seal whenever you are ready to read.</p>
+      </div>
+
+      <div class="envelope-wrap" id="envelopeWrap">
+        <div class="envelope-box">
+          <div class="envelope-flap"></div>
+          <div class="wax-seal">♥</div>
+          <div class="envelope-prompt">Tap to open your letter</div>
+        </div>
+      </div>
+
+      <div class="letter-paper" id="letterPaper">
+        <div class="letter-body" id="letterBody"></div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      Crafted with endless affection
+      <button class="secret-heart-btn" id="secretHeartBtn" type="button" aria-label="Secret note">♡</button>
+    </footer>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop">
+    <aside class="drawer" role="dialog" aria-label="Customize Site">
+      <div class="drawer-head">
+        <h3>Customize</h3>
+        <button class="btn btn-soft" id="closeDrawerBtn" type="button">Close</button>
+      </div>
+
+      <div class="field">
+        <label for="inputNames">Couple Names</label>
+        <input type="text" id="inputNames" />
+      </div>
+
+      <div class="field">
+        <label for="inputStartDate">Start Date &amp; Time</label>
+        <input type="datetime-local" id="inputStartDate" />
+      </div>
+
+      <div class="field">
+        <label for="inputHeroTitle">Hero Headline</label>
+        <input type="text" id="inputHeroTitle" />
+      </div>
+
+      <div class="field">
+        <label for="inputHeroSubtitle">Hero Subtitle</label>
+        <textarea id="inputHeroSubtitle"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="inputReasons">Reasons Why I Love You (one per line)</label>
+        <textarea id="inputReasons"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="inputCaptions">Polaroid Captions (one per line, 3 items)</label>
+        <textarea id="inputCaptions"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="inputCoupons">Love Coupons (Format: Title | Description, one per line)</label>
+        <textarea id="inputCoupons"></textarea>
+      </div>
+
+      <div class="field">
+        <label for="inputLetter">Letter Inside The Envelope</label>
+        <textarea id="inputLetter" style="min-height: 150px;"></textarea>
+      </div>
+
+      <div class="drawer-actions">
+        <button class="btn btn-primary" id="saveCustomBtn" type="button">Save Changes</button>
+        <button class="btn btn-accent" id="drawerCopyHtmlBtn" type="button">Copy Updated HTML For GitHub</button>
+      </div>
+    </aside>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script id="site-state" type="application/json">
+  {
+    "names": "You & Me",
+    "startDate": "2025-02-14T20:00",
+    "heroTitle": "Every Moment With You Feels Like Magic",
+    "heroSubtitle": "A soft, sweet space to keep our favorite memories, little love notes, and promises close to heart.",
+    "reasons": [
+      "The way your eyes light up when you laugh.",
+      "How safe and calm everything feels when I am with you.",
+      "The little details you remember about me.",
+      "How every ordinary day turns brighter beside you."
+    ],
+    "memories": [
+      { "photo": "", "caption": "Our favorite sunset walk" },
+      { "photo": "", "caption": "Cozy coffee & endless talks" },
+      { "photo": "", "caption": "A day I never want to forget" }
+    ],
+    "coupons": [
+      { "title": "One Warm Hug Anytime", "desc": "Valid whenever you need comfort or a reset.", "redeemed": false },
+      { "title": "Movie Night Pick", "desc": "You choose the movie, snacks, and blanket.", "redeemed": false },
+      { "title": "Breakfast or Coffee Treat", "desc": "On me, with extra sweetness.", "redeemed": false },
+      { "title": "No-Questions-Asked Favor", "desc": "One sweet wish granted whenever you ask.", "redeemed": false }
+    ],
+    "letter": "My love,\n\nThank you for bringing so much warmth, kindness, and joy into my life. Even on busy or quiet days, knowing I have you makes everything feel lighter.\n\nHere is to many more laughs, adventures, and soft moments together.\n\nAlways yours."
+  }
+  </script>
+
+  <script>
+    const STORAGE_KEY = "sweet_love_site_state_v1";
+    const initialState = JSON.parse(document.getElementById("site-state").textContent);
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (!saved) return structuredClone(initialState);
+        return { ...structuredClone(initialState), ...JSON.parse(saved) };
+      } catch {
+        return structuredClone(initialState);
+      }
+    }
+
+    let state = loadState();
+    let activePhotoIndex = null;
+    let secretTaps = 0;
+
+    function isAdminMode() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get("edit") === "love" || window.location.hash === "#edit" || state.__unlocked === true;
+    }
+
+    function unlockAdmin() {
+      state.__unlocked = true;
+      document.getElementById("adminControls").classList.add("active");
+      showToast("Customize mode unlocked");
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+
+    function spawnConfetti(count = 28) {
+      const colors = ["#ff7aa2", "#ffd166", "#cdb7ff", "#ffbe9e", "#8ce99a"];
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = Math.random() * 100 + "vw";
+        piece.style.background = colors[i % colors.length];
+        piece.style.setProperty("--drift", (Math.random() * 180 - 90) + "px");
+        piece.style.setProperty("--spin", (Math.random() * 720 - 360) + "deg");
+        piece.style.setProperty("--dur", (1.6 + Math.random() * 1.4) + "s");
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 3100);
+      }
+    }
+
+    function initFloatingHearts() {
+      const wrap = document.getElementById("floatingHearts");
+      const symbols = ["♥", "♡", "✿"];
+      for (let i = 0; i < 16; i++) {
+        const el = document.createElement("div");
+        el.className = "floating-heart";
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = (Math.random() * 96) + "%";
+        el.style.fontSize = (14 + Math.random() * 14) + "px";
+        el.style.animationDuration = (11 + Math.random() * 10) + "s";
+        el.style.animationDelay = (-Math.random() * 14) + "s";
+        wrap.appendChild(el);
+      }
+    }
+
+    function updateTimer() {
+      const start = new Date(state.startDate).getTime();
+      const now = Date.now();
+      const diff = Math.max(0, now - start);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+      const minutes = Math.floor((diff / (1000 * 60)) % 60);
+      const seconds = Math.floor((diff / 1000) % 60);
+
+      document.getElementById("days").textContent = days;
+      document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+      document.getElementById("minutes").textContent = String(minutes).padStart(2, "0");
+      document.getElementById("seconds").textContent = String(seconds).padStart(2, "0");
+    }
+
+    function renderPolaroids() {
+      const grid = document.getElementById("polaroidGrid");
+      grid.innerHTML = "";
+      state.memories.slice(0, 3).forEach((item, idx) => {
+        const card = document.createElement("article");
+        card.className = "polaroid";
+
+        const frame = document.createElement("div");
+        frame.className = "photo-frame";
+        if (item.photo) {
+          const img = document.createElement("img");
+          img.src = item.photo;
+          img.alt = item.caption || "Memory photo";
+          frame.appendChild(img);
+        } else {
+          frame.innerHTML = `
+            <div class="photo-placeholder-icon">📷</div>
+            <div class="photo-placeholder-text">${isAdminMode() ? "Tap to choose photo" : "Our memory photo"}</div>
+          `;
+        }
+
+        frame.addEventListener("click", () => {
+          if (!isAdminMode()) {
+            showToast("A sweet memory together");
+            return;
+          }
+          activePhotoIndex = idx;
+          document.getElementById("photoFileInput").click();
+        });
+
+        const caption = document.createElement("div");
+        caption.className = "polaroid-caption";
+        caption.textContent = item.caption || "";
+
+        card.appendChild(frame);
+        card.appendChild(caption);
+        grid.appendChild(card);
+      });
+    }
+
+    function renderCoupons() {
+      const grid = document.getElementById("couponsGrid");
+      grid.innerHTML = "";
+      state.coupons.forEach((c, idx) => {
+        const el = document.createElement("div");
+        el.className = "coupon" + (c.redeemed ? " redeemed" : "");
+        el.innerHTML = `
+          <div>
+            <div class="coupon-title">${escapeHtml(c.title)}</div>
+            <div class="coupon-desc">${escapeHtml(c.desc)}</div>
+          </div>
+          <span class="coupon-tag">${c.redeemed ? "Redeemed ✓" : "Tap to Use"}</span>
+        `;
+        el.addEventListener("click", () => {
+          state.coupons[idx].redeemed = !state.coupons[idx].redeemed;
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderCoupons();
+          if (state.coupons[idx].redeemed) {
+            spawnConfetti(26);
+            showToast("Coupon redeemed!");
+          }
+        });
+        grid.appendChild(el);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderAll() {
+      document.getElementById("topNames").textContent = state.names;
+      document.getElementById("heroTitle").textContent = state.heroTitle;
+      document.getElementById("heroSubtitle").textContent = state.heroSubtitle;
+      document.getElementById("letterBody").textContent = state.letter;
+
+      if (state.reasons.length > 0) {
+        document.getElementById("reasonQuote").textContent = state.reasons[0];
+      }
+
+      if (isAdminMode()) {
+        document.getElementById("adminControls").classList.add("active");
+      }
+
+      renderPolaroids();
+      renderCoupons();
+      updateTimer();
+    }
+
+    document.getElementById("heartBtn").addEventListener("click", () => {
+      if (!state.reasons.length) return;
+      const current = document.getElementById("reasonQuote").textContent;
+      const pool = state.reasons.filter((r) => r !== current);
+      const next = pool.length ? pool[Math.floor(Math.random() * pool.length)] : state.reasons[0];
+      const quoteEl = document.getElementById("reasonQuote");
+      quoteEl.style.opacity = "0";
+      setTimeout(() => {
+        quoteEl.textContent = next;
+        quoteEl.style.opacity = "1";
+      }, 150);
+    });
+
+    document.getElementById("envelopeWrap").addEventListener("click", () => {
+      const wrap = document.getElementById("envelopeWrap");
+      const paper = document.getElementById("letterPaper");
+      const opening = !wrap.classList.contains("open");
+      wrap.classList.toggle("open", opening);
+      paper.classList.toggle("open", opening);
+      if (opening) {
+        spawnConfetti(22);
+      }
+    });
+
+    document.getElementById("secretHeartBtn").addEventListener("click", () => {
+      secretTaps += 1;
+      if (secretTaps >= 5) {
+        secretTaps = 0;
+        unlockAdmin();
+      }
+    });
+
+    document.getElementById("photoFileInput").addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file || activePhotoIndex === null) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement("canvas");
+          const maxSide = 900;
+          let { width, height } = img;
+          if (width > maxSide || height > maxSide) {
+            if (width > height) {
+              height = Math.round((height * maxSide) / width);
+              width = maxSide;
+            } else {
+              width = Math.round((width * maxSide) / height);
+              height = maxSide;
+            }
+          }
+          canvas.width = width;
+          canvas.height = height;
+          canvas.getContext("2d").drawImage(img, 0, 0, width, height);
+          state.memories[activePhotoIndex].photo = canvas.toDataURL("image/jpeg", 0.82);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          renderPolaroids();
+          showToast("Photo added");
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+      e.target.value = "";
+    });
+
+    function openDrawer() {
+      document.getElementById("inputNames").value = state.names;
+      document.getElementById("inputStartDate").value = state.startDate;
+      document.getElementById("inputHeroTitle").value = state.heroTitle;
+      document.getElementById("inputHeroSubtitle").value = state.heroSubtitle;
+      document.getElementById("inputReasons").value = state.reasons.join("\n");
+      document.getElementById("inputCaptions").value = state.memories.map((m) => m.caption).join("\n");
+      document.getElementById("inputCoupons").value = state.coupons.map((c) => `${c.title} | ${c.desc}`).join("\n");
+      document.getElementById("inputLetter").value = state.letter;
+      document.getElementById("drawerBackdrop").classList.add("open");
+    }
+
+    function closeDrawer() {
+      document.getElementById("drawerBackdrop").classList.remove("open");
+    }
+
+    function saveDrawerChanges() {
+      state.names = document.getElementById("inputNames").value.trim() || "You & Me";
+      state.startDate = document.getElementById("inputStartDate").value || state.startDate;
+      state.heroTitle = document.getElementById("inputHeroTitle").value.trim() || state.heroTitle;
+      state.heroSubtitle = document.getElementById("inputHeroSubtitle").value.trim() || state.heroSubtitle;
+
+      const reasonsLines = document.getElementById("inputReasons").value
+        .split("\n")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      if (reasonsLines.length) state.reasons = reasonsLines;
+
+      const captionLines = document.getElementById("inputCaptions").value
+        .split("\n")
+        .map((s) => s.trim());
+      for (let i = 0; i < 3; i++) {
+        if (!state.memories[i]) state.memories[i] = { photo: "", caption: "" };
+        if (captionLines[i] !== undefined) state.memories[i].caption = captionLines[i];
+      }
+
+      const couponLines = document.getElementById("inputCoupons").value
+        .split("\n")
+        .map((s) => s.trim())
+        .filter(Boolean);
+      if (couponLines.length) {
+        state.coupons = couponLines.map((line) => {
+          const [title, ...rest] = line.split("|");
+          return {
+            title: (title || "Sweet Coupon").trim(),
+            desc: (rest.join("|") || "Tap to redeem").trim(),
+            redeemed: false
+          };
+        });
+      }
+
+      state.letter = document.getElementById("inputLetter").value;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      renderAll();
+      showToast("Saved!");
+    }
+
+    function buildExportableHtml() {
+      const cleanState = { ...state };
+      delete cleanState.__unlocked;
+      const serialized = JSON.stringify(cleanState, null, 2).replace(/<\/script>/gi, "<\\/script>");
+      const docHtml = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+      return docHtml.replace(
+        /<script id="site-state" type="application\/json">[\s\S]*?<\/script>/,
+        `<script id="site-state" type="application/json">\n${serialized}\n  <\/script>`
+      );
+    }
+
+    async function copyUpdatedHtml() {
+      saveDrawerChanges();
+      const html = buildExportableHtml();
+      try {
+        await navigator.clipboard.writeText(html);
+        showToast("Updated HTML copied!");
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = html;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+        showToast("Updated HTML copied!");
+      }
+    }
+
+    document.getElementById("openCustomizeBtn").addEventListener("click", openDrawer);
+    document.getElementById("closeDrawerBtn").addEventListener("click", closeDrawer);
+    document.getElementById("drawerBackdrop").addEventListener("click", (e) => {
+      if (e.target.id === "drawerBackdrop") closeDrawer();
+    });
+    document.getElementById("saveCustomBtn").addEventListener("click", () => {
+      saveDrawerChanges();
+      closeDrawer();
+    });
+    document.getElementById("copyHtmlBtn").addEventListener("click", copyUpdatedHtml);
+    document.getElementById("drawerCopyHtmlBtn").addEventListener("click", copyUpdatedHtml);
+
+    initFloatingHearts();
+    renderAll();
+    setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>
